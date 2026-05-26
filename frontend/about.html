@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Akhi Perfumes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.about-hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/BRICK.jpg') center/cover;padding:100px 0;text-align:center;color:#fff}
+.about-hero h1{font-size:3rem;margin-bottom:12px}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:80px 0}
+.about-story img{width:100%;height:480px;object-fit:cover}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:70px 0;border-top:1px solid var(--border)}
+.val-item{text-align:center;padding:36px 24px}
+.val-item i{font-size:2rem;color:var(--accent);margin-bottom:16px;display:block}
+.val-item h3{font-size:1.1rem;margin-bottom:8px}
+.val-item p{font-size:.85rem;color:var(--text-lighter);line-height:1.7}
+.about-team{padding:60px 0 80px;text-align:center}
+.team-card{max-width:360px;margin:40px auto 0;padding:40px;border:1px solid var(--border)}
+.signature{font-family:"Playfair Display",serif;font-size:1.4rem;color:var(--accent);margin-top:16px}
+@media(max-width:768px){.about-story{grid-template-columns:1fr}.about-values{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+ <header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn" aria-label="Account"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+<div class="about-hero"><h1>Our Story</h1><p>Crafting memories through the art of perfumery since 2025</p></div>
+<div class="container">
+  <div class="about-story">
+    <div>
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">The Akhi<br>Perfumes Journey</h2>
+      <div class="title-line" style="margin-bottom:28px"></div>
+      <p style="color:var(--text-light);line-height:1.9;margin-bottom:18px;font-size:.95rem">Akhi Perfumes was born from a deep belief that great fragrance should be for everyone. Not defined by gender, age, or background &mdash; just beautiful scent, authentically made.</p>
+      <p style="color:var(--text-light);line-height:1.9;margin-bottom:28px;font-size:.95rem">From a small perfumery in Kerala, we hand-select raw materials from across the East &mdash; rare oud, saffron from Kashmir, and the finest florals &mdash; to create 17 signature fragrances that tell a story.</p>
+      <a href="shop.html" class="btn">Shop the Collection</a>
+    </div>
+    <img src="images/DOT.jpg" alt="About Akhi Perfumes">
+  </div>
+  <div class="about-values">
+    <div class="val-item"><i class="fas fa-leaf"></i><h3>Sustainable</h3><p>Eco-conscious sourcing and packaging at every step of production.</p></div>
+    <div class="val-item"><i class="fas fa-heart"></i><h3>Inclusive</h3><p>Fragrances crafted for every person, without exception or boundary.</p></div>
+    <div class="val-item"><i class="fas fa-gem"></i><h3>Premium</h3><p>Only the finest ingredients, sourced from the best regions worldwide.</p></div>
+  </div>
+  <div class="about-team">
+    <span class="section-label">The Founder</span>
+    <h2 class="section-title">Behind the Brand</h2>
+    <div class="title-line title-line-center"></div>
+    <div class="team-card">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--bg-light);display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-user" style="font-size:2rem;color:var(--accent)"></i></div>
+      <h3 style="margin-bottom:8px">Mijilas</h3>
+      <p style="font-size:.82rem;color:var(--text-lighter);text-transform:uppercase;letter-spacing:.1em">Founder &amp; Master Perfumer</p>
+      <p style="color:var(--text-light);font-size:.88rem;line-height:1.8;margin:16px 0">A lifelong passion for fragrance led to Akhi Perfumes &mdash; a brand built on the belief that scent is personal, powerful, and universal.</p>
+      <div class="signature">&#8212; Mijilas</div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">New Arrivals</a><a href="shop.html">Best Sellers</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p>akhiperfumes@gmail.com</p><p>Malappuram,Kerala</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>

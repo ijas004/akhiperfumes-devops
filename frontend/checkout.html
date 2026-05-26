@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Akhi Perfumes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.checkout-page{max-width:1100px;margin:60px auto;padding:0 30px 80px;display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:start}
+.checkout-page h1{font-size:1.8rem;margin-bottom:30px}
+.checkout-section{border:1px solid var(--border);padding:24px 28px;margin-bottom:20px}
+.checkout-section h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border);color:var(--text-light)}
+.form-field{margin-bottom:16px}
+.form-field label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;color:var(--text)}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:11px 14px;border:1.5px solid var(--border);font-family:Inter,sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--accent)}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.payment-options{display:flex;flex-direction:column;gap:10px}
+.pay-opt{border:1.5px solid var(--border);padding:16px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:14px}
+.pay-opt:hover{border-color:var(--accent)}
+.pay-opt.active{border-color:var(--accent);background:#fdfaf7}
+.pay-opt input[type=radio]{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
+.pay-opt-icon{font-size:1.3rem;color:var(--accent);width:26px;text-align:center;flex-shrink:0;margin-top:1px}
+.pay-opt-title{font-size:.9rem;font-weight:600;color:var(--primary);margin-bottom:3px}
+.pay-opt-desc{font-size:.75rem;color:var(--text-lighter);line-height:1.5}
+.pay-detail-box{display:none;margin-top:14px;padding:16px;background:var(--bg-light);border-left:3px solid var(--accent);font-size:.82rem;line-height:1.9;color:var(--text-light)}
+.pay-detail-box.show{display:block}
+.pay-detail-box strong{color:var(--primary);display:inline-block;min-width:110px}
+.copy-btn{background:none;border:1px solid var(--border);padding:2px 10px;font-size:.7rem;cursor:pointer;margin-left:8px;font-family:inherit;transition:all .2s}
+.copy-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.razorpay-box{display:none;margin-top:14px;padding:16px;background:#f0f7ff;border-left:3px solid #4a90d9;font-size:.82rem;color:#2c5f8a}
+.razorpay-box.show{display:block}
+.whatsapp-box{display:none;margin-top:14px;padding:14px;background:#f0fdf4;border-left:3px solid #25d366;font-size:.82rem;color:#166534;line-height:1.7}
+.whatsapp-box.show{display:block}
+.order-summary-box{border:1px solid var(--border);padding:24px 28px;position:sticky;top:90px}
+.order-summary-box h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);color:var(--text-light)}
+.os-item{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:12px;color:var(--text-light)}
+.os-divider{border:none;border-top:1px solid var(--border);margin:14px 0}
+.os-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;color:var(--primary)}
+.btn-whatsapp{background:#25d366;border-color:#25d366;color:#fff}
+.btn-whatsapp:hover{background:#1da851;border-color:#1da851}
+.btn-razorpay{background:#4a90d9;border-color:#4a90d9;color:#fff}
+.btn-razorpay:hover{background:#357abd;border-color:#357abd}
+.success-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center}
+.success-overlay.show{display:flex}
+.success-box{background:#fff;padding:50px 40px;text-align:center;max-width:420px;width:90%}
+.success-box i{font-size:3rem;color:#2d8a4e;margin-bottom:16px;display:block}
+.success-box h2{font-size:1.6rem;margin-bottom:10px}
+.success-box p{color:var(--text-light);font-size:.88rem;line-height:1.7;margin-bottom:24px}
+.success-box .order-id{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent);font-weight:700;margin-bottom:20px;display:block}
+@media(max-width:768px){.checkout-page{grid-template-columns:1fr}.form-grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <i class="fas fa-check-circle"></i>
+    <h2>Order Placed!</h2>
+    <span class="order-id" id="successOrderId"></span>
+    <p id="successMsg">Thank you for shopping with Akhi Perfumes. We will contact you shortly to confirm your order.</p>
+    <a href="shop.html" class="btn" onclick="document.getElementById('successOverlay').classList.remove('show')">Continue Shopping</a>
+  </div>
+</div>
+
+<div class="checkout-page">
+  <div>
+    <h1>Checkout</h1>
+    <div class="checkout-section">
+      <h3>Delivery Information</h3>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Full Name *</label><input type="text" id="fname" placeholder="Your full name"></div>
+        <div class="form-field"><label>Phone Number *</label><input type="tel" id="fphone" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="form-field"><label>Address *</label><input type="text" id="faddress" placeholder="House/flat no., street, area"></div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>City *</label><input type="text" id="fcity" placeholder="City"></div>
+        <div class="form-field"><label>State *</label><input type="text" id="fstate" placeholder="State"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Pincode *</label><input type="text" id="fpincode" placeholder="676001"></div>
+        <div class="form-field"><label>Email</label><input type="email" id="femail" placeholder="you@email.com (optional)"></div>
+      </div>
+    </div>
+
+    <div class="checkout-section">
+      <h3>Payment Method</h3>
+      <div class="payment-options">
+        <div class="pay-opt active" onclick="selectPayment('cod',this)">
+          <input type="radio" name="payment" value="cod" checked>
+          <div class="pay-opt-icon"><i class="fas fa-money-bill-wave"></i></div>
+          <div class="pay-opt-body">
+            <div class="pay-opt-title">Cash on Delivery</div>
+            <div class="pay-opt-desc">Pay cash when your order arrives at your door.</div>
+            <div class="pay-detail-box show" id="detail-cod"><i class="fas fa-info-circle" style="color:var(--accent);margin-right:6px"></i>Pay <strong>cash</strong> to the delivery person when your order arrives. No advance payment needed.</div>
+          </div>
+        </div>
+        <div class="pay-opt" onclick="selectPayment('whatsapp',this)">
+          <input type="radio" name="payment" value="whatsapp">
+          <div class="pay-opt-icon"><i class="fab fa-whatsapp" style="color:#25d366"></i></div>
+          <div class="pay-opt-body">
+            <div class="pay-opt-title">Order via WhatsApp</div>
+            <div class="pay-opt-desc">Send your order directly to us on WhatsApp.</div>
+            <div class="whatsapp-box" id="detail-whatsapp"><i class="fab fa-whatsapp" style="margin-right:6px"></i>Your order details will be sent to <strong>(+91 89433 61140)</strong>. We confirm and arrange payment within minutes.</div>
+          </div>
+        </div>
+        <div class="pay-opt" onclick="selectPayment('bank',this)">
+          <input type="radio" name="payment" value="bank">
+          <div class="pay-opt-icon"><i class="fas fa-university"></i></div>
+          <div class="pay-opt-body">
+            <div class="pay-opt-title">Bank Transfer / UPI</div>
+            <div class="pay-opt-desc">Transfer directly to our bank account or pay via UPI.</div>
+            <div class="pay-detail-box" id="detail-bank">
+              <div style="margin-bottom:8px;font-weight:600;color:var(--primary)">Bank Account Details</div>
+              <div><strong>Account Name:</strong> Akhi Perfumes</div>
+              <div><strong>Account No:</strong> XXXX XXXX XXXX <span style="color:#bbb;font-size:.7rem">(update in checkout.html)</span></div>
+              <div><strong>IFSC Code:</strong> XXXXXXXXX <span style="color:#bbb;font-size:.7rem">(update in checkout.html)</span></div>
+              <div><strong>Bank:</strong> &mdash; <span style="color:#bbb;font-size:.7rem">(update in checkout.html)</span></div>
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e0d8d0"><strong>UPI ID:</strong> akhiperfumes@upi <span style="color:#bbb;font-size:.7rem">(update)</span> <button class="copy-btn" onclick="copyUPI(event)">Copy</button></div>
+              <div style="margin-top:10px;color:#c4a484;font-size:.75rem"><i class="fas fa-exclamation-circle"></i> After payment, send screenshot to WhatsApp +91 89433 61140</div>
+            </div>
+          </div>
+        </div>
+        <div class="pay-opt" onclick="selectPayment('razorpay',this)">
+          <input type="radio" name="payment" value="razorpay">
+          <div class="pay-opt-icon"><i class="fas fa-credit-card" style="color:#4a90d9"></i></div>
+          <div class="pay-opt-body">
+            <div class="pay-opt-title">Razorpay &mdash; Cards / UPI / Net Banking</div>
+            <div class="pay-opt-desc">Pay securely online using any debit/credit card, UPI, or net banking.</div>
+            <div class="razorpay-box" id="detail-razorpay"><i class="fas fa-shield-alt" style="margin-right:6px"></i>Powered by <strong>Razorpay</strong> &mdash; India's most trusted payment gateway.<div style="margin-top:8px;color:#e07b39;font-size:.75rem"><i class="fas fa-info-circle"></i> Replace YOUR_RAZORPAY_KEY_ID in checkout.html to activate live payments.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-full" id="placeOrderBtn" onclick="placeOrder()">
+      <i class="fas fa-check" id="btnIcon"></i>
+      <span id="btnText">Place Order &mdash; Cash on Delivery</span>
+    </button>
+    <p style="font-size:.72rem;color:var(--text-lighter);text-align:center;margin-top:12px"><i class="fas fa-lock" style="margin-right:4px"></i>Your information is safe and secure</p>
+  </div>
+
+  <div class="order-summary-box">
+    <h2>Order Summary</h2>
+    <div id="checkoutItems"><p style="color:#999;font-size:.85rem">Loading...</p></div>
+    <hr class="os-divider">
+    <div class="os-item"><span>Subtotal</span><span id="chkSubtotal">&#8377;0</span></div>
+    <div class="os-item"><span>Shipping</span><span id="chkShipping">&#8377;100</span></div>
+    <div class="os-item" id="freeShipRow" style="display:none;color:#2d8a4e;font-size:.75rem"><span><i class="fas fa-truck" style="margin-right:4px"></i>Free shipping applied!</span><span>&#8211;&#8377;100</span></div>
+    <hr class="os-divider">
+    <div class="os-total"><span>Total</span><span id="chkTotal">&#8377;0</span></div>
+    <div style="margin-top:20px;padding:14px;background:var(--bg-light);font-size:.75rem;color:var(--text-lighter);line-height:1.9">
+      <i class="fas fa-undo" style="margin-right:6px;color:var(--accent)"></i>30-day easy returns<br>
+      <i class="fas fa-gem" style="margin-right:6px;color:var(--accent)"></i>100% authentic products
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p>akhiperfumes@gmail.com</p><p>Malappuram,Kerala</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+var WHATSAPP_NUMBER = '918943361140';
+var RAZORPAY_KEY = 'YOUR_RAZORPAY_KEY_ID';
+
+(function loadSummary() {
+  var cart = JSON.parse(localStorage.getItem('cart')) || [];
+  var container = document.getElementById('checkoutItems');
+  if (!cart.length) {
+    container.innerHTML = '<p style="color:#999;font-size:.85rem">No items in cart. <a href="shop.html" style="color:var(--accent)">Shop now</a></p>';
+    return;
+  }
+  var html = '', subtotal = 0;
+  cart.forEach(function(item) {
+    subtotal += item.price * item.quantity;
+    html += '<div class="os-item"><span class="os-item-name">' + item.name + ' (' + item.size + ') × ' + item.quantity + '</span><span>&#8377;' + (item.price * item.quantity) + '</span></div>';
+  });
+  container.innerHTML = html;
+  var shipping = subtotal >= 999 ? 0 : 100;
+  document.getElementById('chkSubtotal').textContent = '\u20B9' + subtotal;
+  document.getElementById('chkShipping').textContent = shipping === 0 ? 'FREE' : '\u20B9' + shipping;
+  if (shipping === 0) document.getElementById('freeShipRow').style.display = 'flex';
+  document.getElementById('chkTotal').textContent = '\u20B9' + (subtotal + shipping);
+})();
+
+var selectedPayment = 'cod';
+var btnLabels = {
+  cod:      { icon:'fas fa-money-bill-wave', text:'Place Order — Cash on Delivery', cls:'' },
+  whatsapp: { icon:'fab fa-whatsapp', text:'Send Order via WhatsApp', cls:'btn-whatsapp' },
+  bank:     { icon:'fas fa-university', text:'Place Order — Bank Transfer', cls:'' },
+  razorpay: { icon:'fas fa-credit-card', text:'Pay Now with Razorpay', cls:'btn-razorpay' }
+};
+
+function selectPayment(method, el) {
+  selectedPayment = method;
+  document.querySelectorAll('.pay-opt').forEach(function(o){ o.classList.remove('active'); });
+  el.classList.add('active');
+  el.querySelector('input').checked = true;
+  ['detail-cod','detail-whatsapp','detail-bank','detail-razorpay'].forEach(function(id){
+    var box = document.getElementById(id);
+    if (box) box.classList.remove('show');
+  });
+  var activeBox = document.getElementById('detail-' + method);
+  if (activeBox) activeBox.classList.add('show');
+  var btn = document.getElementById('placeOrderBtn');
+  var lbl = btnLabels[method];
+  btn.className = 'btn btn-full ' + lbl.cls;
+  document.getElementById('btnIcon').className = lbl.icon;
+  document.getElementById('btnText').textContent = lbl.text;
+}
+
+function validateForm() {
+  var required = ['fname','fphone','faddress','fcity','fstate','fpincode'];
+  var valid = true;
+  required.forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = '#e53e3e'; el.style.background = '#fff5f5'; valid = false;
+    } else {
+      el.style.borderColor = ''; el.style.background = '';
+    }
+  });
+  if (!valid) {
+    var firstBad = document.querySelector('input[style*="e53e3e"]');
+    if (firstBad) firstBad.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  return valid;
+}
+
+function getOrderDetails() {
+  var cart = JSON.parse(localStorage.getItem('cart')) || [];
+  var subtotal = cart.reduce(function(s,i){ return s + i.price * i.quantity; }, 0);
+  var shipping = subtotal >= 999 ? 0 : 100;
+  return {
+    cart: cart,
+    subtotal: subtotal,
+    shipping: shipping,
+    total: subtotal + shipping,
+    name: document.getElementById('fname').value,
+    phone: document.getElementById('fphone').value,
+    address: document.getElementById('faddress').value + ', ' + document.getElementById('fcity').value + ', ' + document.getElementById('fstate').value + ' - ' + document.getElementById('fpincode').value,
+    orderId: 'AP' + Date.now().toString().slice(-6)
+  };
+}
+
+function placeOrder() {
+  if (!validateForm()) return;
+  var cart = JSON.parse(localStorage.getItem('cart')) || [];
+  if (!cart.length) { alert('Your cart is empty!'); return; }
+  if (selectedPayment === 'whatsapp') placeWhatsApp();
+  else if (selectedPayment === 'razorpay') placeRazorpay();
+  else placeRegularOrder();
+}
+
+function showSuccess(orderId, msg) {
+  localStorage.removeItem('cart');
+  document.querySelectorAll('.cart-count').forEach(function(el){ el.textContent = '0'; });
+  document.getElementById('successOrderId').textContent = 'Order ID: #' + orderId;
+  document.getElementById('successMsg').textContent = msg;
+  document.getElementById('successOverlay').classList.add('show');
+}
+
+function placeRegularOrder() {
+  var o = getOrderDetails();
+  var msgs = {
+    cod: 'Thank you, ' + o.name + '! Your order will arrive at your address. Pay \u20B9' + o.total + ' cash on delivery.',
+    bank: 'Thank you, ' + o.name + '! Please complete your bank transfer of \u20B9' + o.total + ' and send the screenshot to WhatsApp (+91 89433 61140). Your order ships after payment confirmation.'
+  };
+  showSuccess(o.orderId, msgs[selectedPayment] || msgs.cod);
+}
+
+function placeWhatsApp() {
+  var o = getOrderDetails();
+  var msg = '\ud83d\uded2 *New Order \u2014 Akhi Perfumes*\n\n';
+  msg += '*Order ID:* #' + o.orderId + '\n';
+  msg += '*Customer:* ' + o.name + '\n';
+  msg += '*Phone:* ' + o.phone + '\n';
+  msg += '*Address:* ' + o.address + '\n\n';
+  msg += '*Items:*\n';
+  o.cart.forEach(function(item){ msg += '\u2022 ' + item.name + ' (' + item.size + ') \xd7 ' + item.quantity + ' = \u20B9' + (item.price * item.quantity) + '\n'; });
+  msg += '\n*Subtotal:* \u20B9' + o.subtotal;
+  msg += '\n*Shipping:* ' + (o.shipping === 0 ? 'FREE' : '\u20B9' + o.shipping);
+  msg += '\n*Total:* \u20B9' + o.total;
+  msg += '\n\n_Sent from akhiperfumes.com_';
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  showSuccess(o.orderId, 'Your order has been sent to our WhatsApp! We will confirm and arrange delivery within minutes.');
+}
+
+function placeRazorpay() {
+  if (RAZORPAY_KEY === 'YOUR_RAZORPAY_KEY_ID') {
+    alert('Razorpay is not configured yet.\n\nReplace YOUR_RAZORPAY_KEY_ID in checkout.html with your actual Razorpay Key ID.\n\nGet your key at: razorpay.com/dashboard');
+    return;
+  }
+  var o = getOrderDetails();
+  var options = {
+    key: RAZORPAY_KEY, amount: o.total * 100, currency: 'INR',
+    name: 'Akhi Perfumes', description: 'Fragrance Order #' + o.orderId,
+    prefill: { name: o.name, contact: o.phone, email: document.getElementById('femail').value || '' },
+    theme: { color: '#c4a484' },
+    handler: function(response) {
+      showSuccess(response.razorpay_payment_id, 'Payment successful! Thank you, ' + o.name + '. Your order will be dispatched within 24 hours.');
+    }
+  };
+  new Razorpay(options).open();
+}
+
+function copyUPI(e) {
+  e.stopPropagation();
+  navigator.clipboard.writeText('akhiperfumes@upi').then(function(){
+    var btn = document.querySelector('.copy-btn');
+    if (btn) { btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2000); }
+  });
+}
+</script>
+</body></html>

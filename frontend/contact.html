@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Akhi Perfumes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.contact-hero{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200') center/cover;padding:90px 0;text-align:center;color:#fff}
+.contact-hero h1{font-size:2.8rem;margin-bottom:10px}
+.contact-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:70px 0 80px}
+.info-item{display:flex;gap:16px;margin-bottom:28px;align-items:flex-start}
+.info-icon{width:44px;height:44px;background:var(--bg-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+.info-item h4{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.info-item p{font-size:.88rem;color:var(--text-light);line-height:1.7}
+@media(max-width:768px){.contact-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body><header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html" class="active">Contact</a></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn" aria-label="Account"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+<div class="contact-hero"><h1>Get in Touch</h1><p style="opacity:.8;font-size:.88rem;text-transform:uppercase;letter-spacing:.1em">We would love to hear from you</p></div>
+<div class="container">
+  <div class="contact-layout">
+    <div>
+      <h2 style="font-size:1.6rem;margin-bottom:28px">Send a Message</h2>
+      <div class="form-field"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+      <div class="form-field"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+      <div class="form-field"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+      <div class="form-field"><label>Message</label><textarea rows="5" placeholder="Tell us more..."></textarea></div>
+      <button class="btn" onclick="this.textContent='Message Sent ✓';this.style.background='#2d8a4e';this.style.borderColor='#2d8a4e';this.disabled=true">Send Message</button>
+    </div>
+    <div>
+      <h2 style="font-size:1.6rem;margin-bottom:28px">Contact Details</h2>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Visit Us</h4><p>Akhi Perfumes<br>Malappuram, Kerala<br>India</p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div><h4>Call Us</h4><p>+91 89433 61140</p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div><h4>Email Us</h4><p>akhiperfumes@gmail.com</p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-clock"></i></div><div><h4>Hours</h4><p>Mon&ndash;Sat: 9am &ndash; 8pm<br>Sunday: 10am &ndash; 6pm</p></div></div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">New Arrivals</a><a href="shop.html">Best Sellers</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p>hello@akhiperfumes.com</p><p>Kerala, India</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>

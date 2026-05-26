@@ -1,0 +1,27 @@
+name: Deploy akhiperfumes
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/akhiperfumes-devops
+            git pull origin main
+            docker build -t akhiperfumes ./frontend
+            docker stop akhisite || true
+            docker rm akhisite || true
+            docker run -d -p 80:80 --name akhisite --restart always akhiperfumes

@@ -1,0 +1,252 @@
+/* =====================================================
+   PRODUCT GRID - HOME PAGE BEST SELLERS
+===================================================== */
+/* Add to frontend/css/product-grid.css */
+
+/* Make size selector buttons show pointer cursor */
+/* Image container for hover effect */
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #f5f5f5;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* For products with hover effect (2 images) */
+.has-hover .front-image,
+.has-hover .back-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.has-hover .front-image {
+    opacity: 1;
+    z-index: 1;
+}
+
+.has-hover .back-image {
+    opacity: 0;
+    z-index: 2;
+}
+
+.has-hover:hover .front-image {
+    opacity: 0;
+}
+
+.has-hover:hover .back-image {
+    opacity: 1;
+}
+
+.has-hover:hover .front-image,
+.has-hover:hover .back-image {
+    transform: scale(1.05);
+}
+
+/* For products with single image */
+.single-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.single-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.single-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Product notes styling */
+.product-notes {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    z-index: 3;
+    pointer-events: none;
+}
+.size-option {
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+}
+
+/* Add hover effect for better UX */
+.size-option:hover {
+    background-color: #c4a484 !important;
+    color: white !important;
+    border-color: #c4a484 !important;
+}
+
+/* Selected state */
+.size-option.selected {
+    background-color: #c4a484 !important;
+    color: white !important;
+    border-color: #c4a484 !important;
+}
+
+/* Make ADD TO BAG button show pointer */
+.add-to-cart {
+    cursor: pointer !important;
+}
+
+/* Make the entire product card not clickable, only buttons */
+.product-card {
+    cursor: default;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.product-image {
+    background: #f5f5f5;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-image i {
+    font-size: 2.8rem;
+    color: #c4a484;
+    margin-bottom: 12px;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-category {
+    font-size: 0.65rem;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.size-selector {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.size-option {
+    flex: 1;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 8px 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    cursor: default;
+}
+
+.size-option.selected {
+    background: #1a1a1a;
+    color: white;
+    border-color: #1a1a1a;
+}
+
+.price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 10px 0 15px;
+}
+
+.price-base {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.price-per {
+    font-size: 0.75rem;
+    color: #777;
+}
+
+.add-to-cart {
+    background: none;
+    border: 2px solid #1a1a1a;
+    border-radius: 40px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-to-cart:hover {
+    background: #1a1a1a;
+    color: white;
+}
+
+.add-to-cart i {
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}

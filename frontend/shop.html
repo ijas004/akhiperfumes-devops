@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Akhi Perfumes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body><header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu"><a href="index.html" >Home</a><a href="shop.html" class="active">Shop</a><a href="about.html" >About</a><a href="contact.html" >Contact</a></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn" aria-label="Account"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+<style>
+.shop-hero{background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)) center/cover,url('images/TAK.jpg') center/cover;padding:80px 0;text-align:center;color:#fff;min-height:280px;display:flex;align-items:center;justify-content:center}
+.shop-hero h1{font-size:2.8rem;margin-bottom:10px}
+.shop-hero p{opacity:.8;letter-spacing:.1em;font-size:.82rem;text-transform:uppercase}
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.shop-count{font-size:.82rem;color:var(--text-lighter)}
+.sort-select{padding:9px 14px;border:1px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:.82rem;color:var(--text);cursor:pointer;outline:none}
+.sort-select:focus{border-color:var(--accent)}
+</style>
+<div class="shop-hero"><div><h1>ALL PERFUMES</h1><p>17 signature fragrances &nbsp;·&nbsp; Discover your scent</p></div></div>
+<div class="container" style="padding-top:48px;padding-bottom:80px">
+  <div class="shop-toolbar">
+    <span class="shop-count">Showing <strong>17</strong> fragrances</span>
+    <select class="sort-select" onchange="sortProducts(this.value)">
+      <option value="">Sort by: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+  <div class="product-grid" id="productGrid">
+<div class="product-card has-hover" data-product-id="1" data-product-name="EMIRATE">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/emirate-front.jpg" alt="EMIRATE front" class="front-image" onerror="this.style.display='none'"><img src="images/products/emirate-back.jpg" alt="EMIRATE back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">ROYAL OUD</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">EMIRATE</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="175">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="175">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="175">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;175</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="2" data-product-name="WADI">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/wadi-front.jpg" alt="WADI front" class="front-image" onerror="this.style.display='none'"><img src="images/products/wadi-back.jpg" alt="WADI back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">DESERT MUSK</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">WADI</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="175">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="175">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="175">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;175</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="3" data-product-name="TOKYO">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/tokyo-front.jpg" alt="TOKYO front" class="front-image" onerror="this.style.display='none'"><img src="images/products/tokyo-back.jpg" alt="TOKYO back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">FRESH AQUA</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">TOKYO</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="175">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="175">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="175">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;175</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="4" data-product-name="BAKKAH">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/bakkah-front.jpg" alt="BAKKAH front" class="front-image" onerror="this.style.display='none'"><img src="images/products/bakkah-back.jpg" alt="BAKKAH back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">DARK CHERRY</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">BAKKAH</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="175">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="175">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="175">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;175</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="5" data-product-name="7">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/7-front.jpg" alt="7 front" class="front-image" onerror="this.style.display='none'"><img src="images/products/7-back.jpg" alt="7 back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">SACRED WOOD</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">7</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="175">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="175">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="175">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;175</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card single-image" data-product-id="6" data-product-name="AL-HAMI">
+  <div class="product-image single-image" style="height:260px">
+    <img src="images/products/al-hami.jpg" alt="AL-HAMI" onerror="this.style.display='none'">
+    <span class="product-notes">WARM AMBER</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">AL-HAMI</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="200">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="200">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="200">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card single-image" data-product-id="7" data-product-name="REAL7">
+  <div class="product-image single-image" style="height:260px">
+    <img src="images/products/real7.jpg" alt="REAL7" onerror="this.style.display='none'">
+    <span class="product-notes">SPICY ROSE</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">REAL7</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="200">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="200">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="200">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card single-image" data-product-id="8" data-product-name="OUD &amp; ROSE">
+  <div class="product-image single-image" style="height:260px">
+    <img src="images/products/oud-rose.jpg" alt="OUD &amp; ROSE" onerror="this.style.display='none'">
+    <span class="product-notes">FLORAL OUD</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">OUD &amp; ROSE</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="200">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="200">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="200">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card single-image" data-product-id="9" data-product-name="NIGHT MOOD">
+  <div class="product-image single-image" style="height:260px">
+    <img src="images/products/night-mood.jpg" alt="NIGHT MOOD" onerror="this.style.display='none'">
+    <span class="product-notes">SMOKY MUSK</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">NIGHT MOOD</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="200">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="200">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="200">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="10" data-product-name="LYLAC">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/lylac-front.jpg" alt="LYLAC front" class="front-image" onerror="this.style.display='none'"><img src="images/products/lylac-back.jpg" alt="LYLAC back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">SWEET VIOLET</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">LYLAC</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="11" data-product-name="JASMINE">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/jasmine-front.jpg" alt="JASMINE front" class="front-image" onerror="this.style.display='none'"><img src="images/products/jasmine-back.jpg" alt="JASMINE back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">WHITE FLORAL</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">JASMINE</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="12" data-product-name="CR7">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/cr7-front.jpg" alt="CR7 front" class="front-image" onerror="this.style.display='none'"><img src="images/products/cr7-back.jpg" alt="CR7 back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">BOLD SPORT</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">CR7</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="13" data-product-name="BARBARO">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/barbaro-front.jpg" alt="BARBARO front" class="front-image" onerror="this.style.display='none'"><img src="images/products/barbaro-back.jpg" alt="BARBARO back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">WOODY CEDAR</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">BARBARO</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="14" data-product-name="KENZ">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/kenz-front.jpg" alt="KENZ front" class="front-image" onerror="this.style.display='none'"><img src="images/products/kenz-back.jpg" alt="KENZ back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">RICH ORIENTAL</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">KENZ</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="15" data-product-name="OUD MARJAAN">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/oud-marjaan-front.jpg" alt="OUD MARJAAN front" class="front-image" onerror="this.style.display='none'"><img src="images/products/oud-marjaan-back.jpg" alt="OUD MARJAAN back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">DEEP OUD</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">OUD MARJAAN</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="16" data-product-name="HATHOON">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/hathoon-front.jpg" alt="HATHOON front" class="front-image" onerror="this.style.display='none'"><img src="images/products/hathoon-back.jpg" alt="HATHOON back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">EARTHY VETIVER</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">HATHOON</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+<div class="product-card has-hover" data-product-id="17" data-product-name="KHALIFA">
+  <div class="product-image has-hover" style="height:260px">
+    <div class="image-container"><img src="images/products/khalifa-front.jpg" alt="KHALIFA front" class="front-image" onerror="this.style.display='none'"><img src="images/products/khalifa-back.jpg" alt="KHALIFA back" class="back-image" onerror="this.style.display='none'"></div>
+    <span class="product-notes">GREEN FRESH</span>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Unisex Eau de Parfum</div>
+    <div class="product-name">KHALIFA</div>
+    <div class="size-selector">
+      <button class="size-option" data-size="20ml" data-price="150">20ml</button>
+      <button class="size-option selected" data-size="50ml" data-price="150">50ml</button>
+      <button class="size-option" data-size="100ml" data-price="150">100ml</button>
+    </div>
+    <div class="price-row"><span class="price-base">&#8377;150</span><span class="price-per">/50ml</span></div>
+    <button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+function sortProducts(val) {
+  const grid = document.getElementById('productGrid');
+  const cards = Array.from(grid.querySelectorAll('.product-card'));
+  cards.sort((a,b) => {
+    if (val==='price-asc') return parseInt(a.querySelector('.price-base').textContent.replace('₹','')) - parseInt(b.querySelector('.price-base').textContent.replace('₹',''));
+    if (val==='price-desc') return parseInt(b.querySelector('.price-base').textContent.replace('₹','')) - parseInt(a.querySelector('.price-base').textContent.replace('₹',''));
+    if (val==='name') return a.querySelector('.product-name').textContent.localeCompare(b.querySelector('.product-name').textContent);
+    return 0;
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+</script>
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">New Arrivals</a><a href="shop.html">Best Sellers</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p>akhiperfumes@gmail.com</p><p>Malappuram,Kerala</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>

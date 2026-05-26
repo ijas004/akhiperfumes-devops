@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhi Perfumes – Luxury Unisex Fragrances</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url('images/backimage.jpg') center/cover no-repeat;height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;min-height:500px}
+.hero-content h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:700;margin-bottom:16px}
+.hero-content p{font-size:.82rem;opacity:.85;margin-bottom:32px;letter-spacing:.08em;text-transform:uppercase}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.banner-strip{background:var(--primary);color:#fff;padding:18px 0;text-align:center}
+.banner-strip p{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.best-section{padding:70px 0 80px}
+.best-section .section-header{text-align:center;margin-bottom:48px}
+.view-all-wrap{text-align:center;margin-top:48px}
+.features-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg-light);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feat-item{padding:32px 20px;text-align:center;border-right:1px solid var(--border)}
+.feat-item:last-child{border-right:none}
+.feat-item i{font-size:1.4rem;color:var(--accent);margin-bottom:10px;display:block}
+.feat-item h4{font-size:.88rem;margin-bottom:4px}
+.feat-item p{font-size:.75rem;color:var(--text-lighter)}
+.collection-block{display:grid;grid-template-columns:1fr 1fr;min-height:420px;margin:70px 0 0}
+.cb-img{background:linear-gradient(rgba(0,0,0,.0),rgba(0,0,0,.0)),url('images/Etsy.jpg') center/cover;min-height:300px}
+.cb-text{background:var(--bg-light);padding:60px 50px;display:flex;flex-direction:column;justify-content:center}
+.cb-text blockquote{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--text-light);border-left:3px solid var(--accent);padding-left:18px;margin:20px 0 28px}
+.signature{font-family:'Playfair Display',serif;color:var(--accent);font-size:1.1rem}
+@media(max-width:900px){.features-row{grid-template-columns:1fr 1fr}.feat-item{border-right:none;border-bottom:1px solid var(--border)}.collection-block{grid-template-columns:1fr}.cb-text{padding:40px 30px}}
+</style>
+</head>
+<body><header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu"><a href="index.html" class="active">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn" aria-label="Account"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <p>Universal Scents &middot; 17 Signature Fragrances</p>
+    <h1>For Everyone,<br>Without Exception</h1>
+    <div class="hero-btns">
+      <a href="shop.html" class="btn">Shop Now</a>
+      <a href="about.html" class="btn btn-outline" style="border-color:#fff;color:#fff" onmouseover="this.style.background='#fff';this.style.color='#1a1a1a'" onmouseout="this.style.background='transparent';this.style.color='#fff'">Our Story</a>
+    </div>
+  </div>
+</section>
+<div class="banner-strip"><p>Free shipping on orders above &#8377;999 &nbsp;&middot;&nbsp; Authentic fragrances &nbsp;&middot;&nbsp; Same-day dispatch</p></div>
+<section class="best-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Most Loved</span>
+      <h2 class="section-title">Best Sellers</h2>
+      <div class="title-line title-line-center"></div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card" data-product-id="6" data-product-name="AL-HAMI">
+        <div class="product-image single-image" style="height:260px"><img src="images/products/al-hami.jpg" alt="AL-HAMI" onerror="this.style.display='none'"><span class="product-notes">WARM AMBER</span></div>
+        <div class="product-info"><div class="product-category">Unisex Eau de Parfum</div><div class="product-name">AL-HAMI</div>
+          <div class="size-selector"><button class="size-option" data-size="20ml" data-price="200">20ml</button><button class="size-option selected" data-size="50ml" data-price="200">50ml</button><button class="size-option" data-size="100ml" data-price="200">100ml</button></div>
+          <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div><button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button></div>
+      </div>
+      <div class="product-card" data-product-id="9" data-product-name="NIGHT MOOD">
+        <div class="product-image single-image" style="height:260px"><img src="images/products/night-mood.jpg" alt="NIGHT MOOD" onerror="this.style.display='none'"><span class="product-notes">SMOKY MUSK</span></div>
+        <div class="product-info"><div class="product-category">Unisex Eau de Parfum</div><div class="product-name">NIGHT MOOD</div>
+          <div class="size-selector"><button class="size-option" data-size="20ml" data-price="200">20ml</button><button class="size-option selected" data-size="50ml" data-price="200">50ml</button><button class="size-option" data-size="100ml" data-price="200">100ml</button></div>
+          <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div><button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button></div>
+      </div>
+      <div class="product-card" data-product-id="7" data-product-name="REAL7">
+        <div class="product-image single-image" style="height:260px"><img src="images/products/real7.jpg" alt="REAL7" onerror="this.style.display='none'"><span class="product-notes">SPICY ROSE</span></div>
+        <div class="product-info"><div class="product-category">Unisex Eau de Parfum</div><div class="product-name">REAL7</div>
+          <div class="size-selector"><button class="size-option" data-size="20ml" data-price="200">20ml</button><button class="size-option selected" data-size="50ml" data-price="200">50ml</button><button class="size-option" data-size="100ml" data-price="200">100ml</button></div>
+          <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div><button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button></div>
+      </div>
+      <div class="product-card" data-product-id="8" data-product-name="OUD &amp; ROSE">
+        <div class="product-image single-image" style="height:260px"><img src="images/products/oud-rose.jpg" alt="OUD &amp; ROSE" onerror="this.style.display='none'"><span class="product-notes">FLORAL OUD</span></div>
+        <div class="product-info"><div class="product-category">Unisex Eau de Parfum</div><div class="product-name">OUD &amp; ROSE</div>
+          <div class="size-selector"><button class="size-option" data-size="20ml" data-price="200">20ml</button><button class="size-option selected" data-size="50ml" data-price="200">50ml</button><button class="size-option" data-size="100ml" data-price="200">100ml</button></div>
+          <div class="price-row"><span class="price-base">&#8377;200</span><span class="price-per">/50ml</span></div><button class="add-to-cart"><i class="fas fa-plus"></i> ADD TO BAG</button></div>
+      </div>
+    </div>
+    <div class="view-all-wrap"><a href="shop.html" class="btn btn-outline">View All Fragrances</a></div>
+  </div>
+</section>
+<div class="features-row">
+  <div class="feat-item"><i class="fas fa-truck"></i><h4>Free Shipping</h4><p>On orders above &#8377;999</p></div>
+  <div class="feat-item"><i class="fas fa-undo"></i><h4>Easy Returns</h4><p>30-day return policy</p></div>
+  <div class="feat-item"><i class="fas fa-gem"></i><h4>100% Authentic</h4><p>Premium ingredients</p></div>
+  <div class="feat-item"><i class="fas fa-lock"></i><h4>Secure Payment</h4><p>Razorpay &amp; UPI</p></div>
+</div>
+<div class="collection-block">
+  <div class="cb-img"></div>
+  <div class="cb-text">
+    <span class="section-label">Our Philosophy</span>
+    <h2 class="section-title" style="font-size:2rem">The Art of<br>Perfumery</h2>
+    <div class="title-line"></div>
+    <blockquote>Every scent we craft is a journey &mdash; from the raw materials hand-selected across the East to the moment it touches your skin.</blockquote>
+    <p style="color:var(--text-light);font-size:.88rem;line-height:1.8;margin-bottom:24px">Since 2025, Akhi Perfumes has been dedicated to creating unique, memorable scents that transcend gender and cultural boundaries. 17 fragrances. Same commitment to quality.</p>
+    <div class="signature">&#8212; Mijilas, Founder</div>
+    <a href="about.html" class="btn btn-outline" style="margin-top:28px;align-self:flex-start">Our Story</a>
+  </div>
+</div>
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">New Arrivals</a><a href="shop.html">Best Sellers</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p>akhiperfumes@gmail.com</p><p>Malappuram,Kerala</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>

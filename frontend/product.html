@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Product - Akhi Perfumes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── BREADCRUMB ── */
+.breadcrumb{font-size:.72rem;color:var(--text-lighter);padding:16px 0;letter-spacing:.04em}
+.breadcrumb a{color:var(--text-lighter);transition:color .2s}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb span{margin:0 7px;opacity:.4}
+
+/* ── PRODUCT LAYOUT ── */
+.product-page{display:grid;grid-template-columns:80px 1fr 1fr;gap:0 32px;align-items:start;padding:0 0 80px}
+
+/* ── THUMBNAIL STRIP ── */
+.thumb-strip{display:flex;flex-direction:column;gap:10px;padding-top:0}
+.thumb{width:72px;height:72px;border:1.5px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .2s;background:var(--bg-light);display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb i{font-size:1.6rem;color:var(--accent)}
+.thumb.active,.thumb:hover{border-color:var(--primary)}
+
+/* ── MAIN IMAGE ── */
+.main-image-wrap{position:relative;background:var(--bg-light);overflow:hidden;cursor:zoom-in}
+.main-image-wrap img{width:100%;height:600px;object-fit:cover;display:block;transition:transform .4s}
+.main-image-wrap:hover img{transform:scale(1.04)}
+.main-image-placeholder{width:100%;height:600px;display:flex;align-items:center;justify-content:center;background:var(--bg-light)}
+.main-image-placeholder i{font-size:8rem;color:var(--accent);opacity:.4}
+.img-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;color:var(--primary);transition:background .2s;z-index:2}
+.img-nav:hover{background:#fff}
+.img-nav.prev{left:12px}
+.img-nav.next{right:12px}
+.img-zoom-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.68rem;color:rgba(0,0,0,.4);letter-spacing:.08em;pointer-events:none}
+
+/* ── PRODUCT INFO ── */
+.product-info-col{padding:4px 0 0 8px}
+.prod-category{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.prod-name{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--primary);margin-bottom:6px;line-height:1.2}
+.prod-tagline{font-size:.88rem;color:var(--text-light);margin-bottom:18px;font-style:italic;font-family:'Playfair Display',serif}
+.prod-price{font-size:1.8rem;font-weight:700;color:var(--primary);margin-bottom:4px}
+.prod-price-size{font-size:.8rem;color:var(--text-lighter);margin-bottom:24px}
+
+/* ── SIZE GRID (Tom Ford style) ── */
+.size-grid-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-bottom:10px}
+.size-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.size-tile{border:1.5px solid var(--border);padding:12px 14px;cursor:pointer;transition:all .2s;background:#fff}
+.size-tile:hover{border-color:var(--primary)}
+.size-tile.active{border-color:var(--primary);border-width:2px}
+.size-tile .tile-ml{font-size:.82rem;font-weight:600;color:var(--primary);display:block;margin-bottom:2px}
+.size-tile .tile-price{font-size:.88rem;color:var(--text-light)}
+
+/* ── QTY + ADD ── */
+.qty-add-row{display:flex;gap:10px;margin-bottom:16px}
+.qty-control{display:flex;align-items:center;border:1.5px solid var(--border)}
+.qty-control button{width:40px;height:48px;background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--primary);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.qty-control button:hover{background:var(--bg-light)}
+.qty-control span{min-width:40px;text-align:center;font-weight:600;font-size:.95rem}
+.add-bag-btn{flex:1;background:var(--primary);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;height:48px}
+.add-bag-btn:hover{background:var(--accent)}
+.add-bag-btn.added{background:#2d8a4e}
+
+/* ── NOTE TAGS ── */
+.note-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.note-tag{padding:5px 13px;border:1px solid var(--border);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light)}
+
+/* ── ACCORDIONS ── */
+.accordion{border-top:1px solid var(--border);margin-top:8px}
+.accordion-item{border-bottom:1px solid var(--border)}
+.accordion-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 0;background:none;border:none;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;color:var(--primary);text-align:left}
+.accordion-trigger i{font-size:.75rem;transition:transform .3s;color:var(--text-lighter)}
+.accordion-trigger.open i{transform:rotate(45deg)}
+.accordion-body{display:none;padding:0 0 16px;font-size:.85rem;color:var(--text-light);line-height:1.9}
+.accordion-body.open{display:block}
+
+/* ── TRUST ROW ── */
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-top:24px}
+.trust-item{padding:14px 12px;text-align:center;border-right:1px solid var(--border);font-size:.72rem;color:var(--text-light);line-height:1.5}
+.trust-item:last-child{border-right:none}
+.trust-item i{display:block;font-size:1rem;color:var(--accent);margin-bottom:5px}
+
+/* ── LIGHTBOX ── */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center}
+.lightbox.show{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;opacity:.7}
+.lightbox-close:hover{opacity:1}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .product-page{grid-template-columns:1fr;gap:0}
+  .thumb-strip{flex-direction:row;overflow-x:auto;padding-bottom:8px}
+  .thumb{width:60px;height:60px;flex-shrink:0}
+  .main-image-wrap img,.main-image-placeholder{height:380px}
+  .product-info-col{padding:24px 0 0}
+  .size-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="nav-container">
+  <a href="index.html" class="logo">AKHI<span>PERFUMES</span></a>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="loginBtn"><i class="fas fa-user"></i></button>
+    <button class="icon-btn cart-icon" id="cartIcon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+  </div>
+</div>
+</header>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<div class="container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="shop.html">Shop</a><span>/</span>
+    <span id="breadcrumbName">Product</span>
+  </div>
+
+  <!-- Product Page Grid -->
+  <div class="product-page">
+
+    <!-- Col 1: Thumbnails -->
+    <div class="thumb-strip" id="thumbStrip">
+      <div class="thumb active" onclick="setMainImage(0)">
+        <i class="fas fa-spray-can"></i>
+      </div>
+      <div class="thumb" onclick="setMainImage(1)">
+        <i class="fas fa-spray-can-sparkles"></i>
+      </div>
+    </div>
+
+    <!-- Col 2: Main Image -->
+    <div class="main-image-wrap" id="mainImageWrap" onclick="openLightbox()">
+      <div class="main-image-placeholder" id="mainPlaceholder">
+        <i class="fas fa-spray-can"></i>
+      </div>
+      <img id="mainImage" src="" alt="" style="display:none" onerror="this.style.display='none';document.getElementById('mainPlaceholder').style.display='flex'">
+      <button class="img-nav prev" onclick="event.stopPropagation();navImage(-1)"><i class="fas fa-chevron-left"></i></button>
+      <button class="img-nav next" onclick="event.stopPropagation();navImage(1)"><i class="fas fa-chevron-right"></i></button>
+      <span class="img-zoom-hint">Click to zoom</span>
+    </div>
+
+    <!-- Col 3: Product Info -->
+    <div class="product-info-col">
+      <div class="prod-category" id="prodCategory">Unisex Eau de Parfum</div>
+      <h1 class="prod-name" id="prodName">Product</h1>
+      <div class="prod-tagline" id="prodTagline"></div>
+
+      <div class="note-tags" id="noteTags"></div>
+
+      <div class="prod-price" id="prodPrice">₹200</div>
+      <div class="prod-price-size" id="prodPriceSize">50ml</div>
+
+      <!-- Size Grid -->
+      <div class="size-grid-label">Select Size</div>
+      <div class="size-grid" id="sizeGrid"></div>
+
+      <!-- Qty + Add to Bag -->
+      <div class="qty-add-row">
+        <div class="qty-control">
+          <button onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+          <span id="qtyDisplay">1</span>
+          <button onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+        </div>
+        <button class="add-bag-btn" id="addBagBtn" onclick="addToCart()">
+          <i class="fas fa-shopping-bag"></i> ADD TO BAG
+        </button>
+      </div>
+
+      <!-- Accordions -->
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            Product Details <i class="fas fa-plus"></i>
+          </button>
+          <div class="accordion-body" id="accordionDetails">
+            <span id="accordionDetailsText">Premium unisex Eau de Parfum. Long-lasting formula with carefully sourced ingredients.</span>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            How to Use <i class="fas fa-plus"></i>
+          </button>
+          <div class="accordion-body">
+            Spray 2–3 times on pulse points — wrists, neck, and behind the ears. For longer wear, apply to moisturised skin. Do not rub.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            Ingredients &amp; Safety <i class="fas fa-plus"></i>
+          </button>
+          <div class="accordion-body">
+            All fragrances comply with IFRA safety standards. Keep away from eyes and broken skin. External use only. Keep out of reach of children.
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust -->
+      <div class="trust-row">
+        <div class="trust-item"><i class="fas fa-truck"></i>Free shipping<br>over ₹999</div>
+        <div class="trust-item"><i class="fas fa-undo"></i>30-day<br>returns</div>
+        <div class="trust-item"><i class="fas fa-gem"></i>100%<br>authentic</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:0">
+<div class="footer-inner">
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:14px">AKHI<span style="color:#c4a484">PERFUMES</span></div>
+    <p>Luxury unisex fragrances crafted for everyone.</p>
+    <div class="social-links" style="margin-top:16px">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">New Arrivals</a><a href="shop.html">Best Sellers</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="footer-col"><h4>Contact</h4><p>+91 89433 61140</p><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="523a373e3e3d1233393a3b22372034273f37217c313d3f">[email&#160;protected]</a></p><p>Kerala, India</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; 2025 Akhi Perfumes. All rights reserved.</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// ── PRODUCT DATA ─────────────────────────────────────────
+const PRODUCTS = {
+  '1':  { name:'EMIRATE',     tagline:'Royal oud with amber warmth',        notes:['Royal Oud','Amber','Musk'],        sizes:[{ml:'20ml',price:175},{ml:'50ml',price:175},{ml:'100ml',price:175}], images:['images/products/emirate-front.jpg','images/products/emirate-back.jpg'] },
+  '2':  { name:'WADI',        tagline:'Desert musk on warm skin',            notes:['Desert Musk','Sandalwood','Amber'], sizes:[{ml:'20ml',price:175},{ml:'50ml',price:175},{ml:'100ml',price:175}], images:['images/products/wadi-front.jpg','images/products/wadi-back.jpg'] },
+  '3':  { name:'TOKYO',       tagline:'Fresh aquatic with citrus clarity',   notes:['Fresh Aqua','Citrus','Vetiver'],    sizes:[{ml:'20ml',price:175},{ml:'50ml',price:175},{ml:'100ml',price:175}], images:['images/products/tokyo-front.jpg','images/products/tokyo-back.jpg'] },
+  '4':  { name:'BAKKAH',      tagline:'Dark cherry with smoky depth',        notes:['Dark Cherry','Smoke','Oud'],        sizes:[{ml:'20ml',price:175},{ml:'50ml',price:175},{ml:'100ml',price:175}], images:['images/products/bakkah-front.jpg','images/products/bakkah-back.jpg'] },
+  '5':  { name:'7',           tagline:'Sacred wood meditation in a bottle',  notes:['Sacred Wood','Cedar','Iris'],       sizes:[{ml:'20ml',price:175},{ml:'50ml',price:175},{ml:'100ml',price:175}], images:['images/products/7-front.jpg','images/products/7-back.jpg'] },
+  '6':  { name:'AL-HAMI',     tagline:'Warm amber for every occasion',       notes:['Warm Amber','Vanilla','Musk'],      sizes:[{ml:'20ml',price:200},{ml:'50ml',price:200},{ml:'100ml',price:200}], images:['images/products/al-hami.jpg'] },
+  '7':  { name:'REAL7',       tagline:'Spicy rose that dares to stand out',  notes:['Spicy Rose','Pepper','Patchouli'],  sizes:[{ml:'20ml',price:200},{ml:'50ml',price:200},{ml:'100ml',price:200}], images:['images/products/real7.jpg'] },
+  '8':  { name:'OUD & ROSE',  tagline:'Floral oud — timeless elegance',      notes:['Floral Oud','Rose','Bergamot'],     sizes:[{ml:'20ml',price:200},{ml:'50ml',price:200},{ml:'100ml',price:200}], images:['images/products/oud-rose.jpg'] },
+  '9':  { name:'NIGHT MOOD',  tagline:'Smoky musk for the night',            notes:['Smoky Musk','Leather','Amber'],     sizes:[{ml:'20ml',price:200},{ml:'50ml',price:200},{ml:'100ml',price:200}], images:['images/products/night-mood.jpg'] },
+  '10': { name:'LYLAC',       tagline:'Sweet violet in full bloom',          notes:['Sweet Violet','Iris','Powder'],     sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/lylac-front.jpg','images/products/lylac-back.jpg'] },
+  '11': { name:'JASMINE',     tagline:'White floral purity',                 notes:['White Floral','Jasmine','Musk'],    sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/jasmine-front.jpg','images/products/jasmine-back.jpg'] },
+  '12': { name:'CR7',         tagline:'Bold sport energy, refined',          notes:['Bold Sport','Citrus','Cedar'],      sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/cr7-front.jpg','images/products/cr7-back.jpg'] },
+  '13': { name:'BARBARO',     tagline:'Woody cedar — raw and refined',       notes:['Woody Cedar','Vetiver','Smoke'],    sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/barbaro-front.jpg','images/products/barbaro-back.jpg'] },
+  '14': { name:'KENZ',        tagline:'Rich oriental treasure',              notes:['Rich Oriental','Oud','Saffron'],    sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/kenz-front.jpg','images/products/kenz-back.jpg'] },
+  '15': { name:'OUD MARJAAN', tagline:'Deep oud from the heart of Arabia',   notes:['Deep Oud','Resin','Amber'],         sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/oud-marjaan-front.jpg','images/products/oud-marjaan-back.jpg'] },
+  '16': { name:'HATHOON',     tagline:'Earthy vetiver, grounded and bold',   notes:['Earthy Vetiver','Moss','Wood'],     sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/hathoon-front.jpg','images/products/hathoon-back.jpg'] },
+  '17': { name:'KHALIFA',     tagline:'Green fresh clarity of open skies',   notes:['Green Fresh','Mint','Aqua'],        sizes:[{ml:'20ml',price:150},{ml:'50ml',price:150},{ml:'100ml',price:150}], images:['images/products/khalifa-front.jpg','images/products/khalifa-back.jpg'] },
+};
+
+// ── STATE ────────────────────────────────────────────────
+let currentProduct = null;
+let currentImageIndex = 0;
+let currentSizeIndex = 1; // default 50ml
+let qty = 1;
+
+// ── INIT ─────────────────────────────────────────────────
+// With this:
+document.addEventListener('DOMContentLoaded', () => {
+  // Get ID from hash (remove the # symbol)
+  let id = window.location.hash.substring(1); // Removes the # character
+  
+  // Also check if there's any whitespace or empty
+  id = id.trim();
+  
+  if (!id) {
+    console.log('No product ID found in URL hash');
+    window.location.href = 'shop.html';
+    return;
+  }
+  
+  console.log('Loading product with ID:', id);
+  loadProduct(id);
+});
+
+// Also update the search functionality if it exists:
+// In the search overlay code, change any hrefs from ?id= to #
+// Find lines like: 'product.html?id=' + pid
+// Replace with: 'product.html#' + pid
+
+function loadProduct(id) {
+  const p = PRODUCTS[id];
+  if (!p) { window.location.href = 'shop.html'; return; }
+  currentProduct = { ...p, id };
+
+  // Meta
+  document.getElementById('pageTitle').textContent = p.name + ' - Akhi Perfumes';
+  document.getElementById('breadcrumbName').textContent = p.name;
+
+  // Name & tagline
+  document.getElementById('prodName').textContent = p.name;
+  document.getElementById('prodTagline').textContent = p.tagline;
+
+  // Notes
+  const notesEl = document.getElementById('noteTags');
+  notesEl.innerHTML = p.notes.map(n => `<span class="note-tag">${n}</span>`).join('');
+
+  // Size grid
+  renderSizeGrid();
+
+  // Images
+  renderThumbs();
+  setMainImage(0);
+}
+
+function renderSizeGrid() {
+  const p = currentProduct;
+  const grid = document.getElementById('sizeGrid');
+  grid.innerHTML = p.sizes.map((s, i) =>
+    `<div class="size-tile ${i === currentSizeIndex ? 'active' : ''}" onclick="selectSize(${i})">
+      <span class="tile-ml">${s.ml}</span>
+      <span class="tile-price">₹${s.price}</span>
+    </div>`
+  ).join('');
+  updatePrice();
+}
+
+function selectSize(idx) {
+  currentSizeIndex = idx;
+  document.querySelectorAll('.size-tile').forEach((t, i) => t.classList.toggle('active', i === idx));
+  updatePrice();
+}
+
+function updatePrice() {
+  const s = currentProduct.sizes[currentSizeIndex];
+  document.getElementById('prodPrice').textContent = '₹' + s.price;
+  document.getElementById('prodPriceSize').textContent = s.ml;
+}
+
+function renderThumbs() {
+  const strip = document.getElementById('thumbStrip');
+  const imgs = currentProduct.images;
+  if (!imgs || !imgs.length) return;
+  strip.innerHTML = imgs.map((src, i) =>
+    `<div class="thumb ${i === 0 ? 'active' : ''}" onclick="setMainImage(${i})">
+      <img src="${src}" alt="" onerror="this.parentElement.innerHTML='<i class=\'fas fa-spray-can\'></i>'">
+    </div>`
+  ).join('');
+}
+
+function setMainImage(idx) {
+  const imgs = currentProduct.images;
+  if (!imgs || !imgs.length) return;
+  currentImageIndex = idx;
+  const src = imgs[idx];
+  const mainImg = document.getElementById('mainImage');
+  const placeholder = document.getElementById('mainPlaceholder');
+  mainImg.src = src;
+  mainImg.style.display = 'block';
+  placeholder.style.display = 'none';
+  mainImg.onerror = () => { mainImg.style.display='none'; placeholder.style.display='flex'; };
+  document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+}
+
+function navImage(dir) {
+  const imgs = currentProduct.images;
+  const next = (currentImageIndex + dir + imgs.length) % imgs.length;
+  setMainImage(next);
+}
+
+function openLightbox() {
+  const src = document.getElementById('mainImage').src;
+  if (!src || src.endsWith('product.html')) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+// ── QTY ──────────────────────────────────────────────────
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qtyDisplay').textContent = qty;
+}
+
+// ── ADD TO CART ──────────────────────────────────────────
+function addToCart() {
+  const p = currentProduct;
+  const s = p.sizes[currentSizeIndex];
+  const itemId = p.id + '_' + s.ml;
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const idx = cart.findIndex(i => i.id === itemId);
+  if (idx > -1) cart[idx].quantity += qty;
+  else cart.push({ id: itemId, productId: p.id, name: p.name, size: s.ml, price: s.price, quantity: qty });
+  localStorage.setItem('cart', JSON.stringify(cart));
+  document.querySelectorAll('.cart-count').forEach(el => el.textContent = cart.reduce((s,i)=>s+i.quantity,0));
+
+  const btn = document.getElementById('addBagBtn');
+  btn.classList.add('added');
+  btn.innerHTML = '<i class="fas fa-check"></i> ADDED TO BAG';
+  setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = '<i class="fas fa-shopping-bag"></i> ADD TO BAG'; }, 1800);
+}
+
+// ── ACCORDION ────────────────────────────────────────────
+function toggleAccordion(trigger) {
+  const body = trigger.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  trigger.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ── NEWSLETTER (disabled) ──
+</script>
+</body></html>
